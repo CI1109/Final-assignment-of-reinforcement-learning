@@ -1,0 +1,51 @@
+# VMAS环境配置
+environment:
+  scenario_name: "transport"  # transport, wheel, balance
+  num_agents: 2
+  device: "cpu"  # 使用CPU运行
+  continuous_actions: true
+
+# 训练通用配置
+training:
+  total_episodes: 100
+  max_steps: 200
+  eval_interval: 10
+  save_interval: 20
+  log_interval: 10
+  seed: 42
+
+# 算法通用超参数
+algorithm:
+  actor_lr: 0.0003
+  critic_lr: 0.001
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_epsilon: 0.2
+  entropy_coef: 0.01
+  value_coef: 0.5
+  max_grad_norm: 0.5
+  batch_size: 32
+  minibatch_size: 32
+  buffer_size: 1000
+  update_epochs: 3
+  update_interval: 10
+
+# 算法特定配置
+ippo:
+  use_centralized_critic: false
+  use_shared_network: false
+
+mappo:
+  use_centralized_critic: true
+  use_shared_network: false
+
+cppo:
+  use_centralized_critic: true
+  use_shared_network: true
+
+# 日志和保存路径
+paths:
+  model_dir: "./models"
+  log_dir: "./logs"
+  result_dir: "./results" 
+  tensorboard_dir: "./runs"

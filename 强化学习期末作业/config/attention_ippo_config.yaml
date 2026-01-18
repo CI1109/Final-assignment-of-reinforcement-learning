@@ -1,0 +1,33 @@
+attention_ippo:
+  # 训练参数
+  actor_lr: 0.0003
+  critic_lr: 0.001
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_epsilon: 0.2
+  entropy_coef: 0.01
+  value_coef: 0.5
+  max_grad_norm: 0.5
+  batch_size: 64
+  buffer_size: 5000
+  update_epochs: 10
+  minibatch_size: 32
+  
+  # 注意力机制参数
+  hidden_dim: 128
+  num_attention_layers: 2
+  num_heads: 4
+  dropout: 0.1
+  shared_attention_critic: true  # 是否共享注意力critic
+  
+  # 其他参数
+  device: "cpu"
+  update_interval: 2048
+  max_steps: 200
+  log_interval: 50
+  save_interval: 200
+  
+  # 路径
+  log_dir: "./logs/attention_ippo"
+  model_dir: "./models/attention_ippo"
+  tensorboard_dir: "./runs/attention_ippo"
